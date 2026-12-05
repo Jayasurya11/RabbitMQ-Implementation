@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: order-service
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+    dynamic: true
+    listener:
+      simple:
+        acknowledge-mode: auto
+        default-requeue-rejected: false  # failed messages are rejected, not requeued
+        prefetch: 10
+
+  logging:
+    level:
+      org.springframework.amqp: DEBUG
+      org.springframework.boot.rabbitmq: DEBUG
+      com.rabbitmq.client: DEBUG
